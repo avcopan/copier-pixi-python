@@ -36,7 +36,7 @@ Test `pixi run copier-update` and releases by hand in a real project generated f
   Use bold lead-ins ending with a period (`**Documentation.**`), menu names in backticks (`Settings > Pages`), and links written as "[these instructions](...)".
   Setup sections first say briefly what a command does, then list the required manual steps as bold numbered items, so they can't be missed.
   Lump minor prompts into one line, and link out for details.
-- Dependency bounds follow `template/.claude/rules/dependencies.md` (SPEC 0, no upper bounds, newest dev tools); that includes the template's own `requires-python` (`>= 3.13`, since Python 3.12 dropped out of SPEC 0 in 2026 Q4).
+- Dependency bounds follow `template/.claude/rules/dependencies.md` (in-house packages `==` their release; external ones SPEC 0, no upper bounds; newest dev tools); that includes the template's own `requires-python` (`>= 3.13`, since Python 3.12 dropped out of SPEC 0 in 2026 Q4).
 - Pixi environments: only split them for test isolation.
   `test` stays separate from `dev`, so that the tests catch run dependencies that are missing but that `dev` happens to provide.
   Docs and other tools go in the `dev` feature, grouped with comments; separate docs environments were tried before and only complicated things.
@@ -49,7 +49,7 @@ Test `pixi run copier-update` and releases by hand in a real project generated f
     Only the `# local:true` line is needed in `pixi.toml` `[dependencies]` (e.g. `automol = { path = "../automol" }`); a `# local:false` line is redundant.
     The exception is a PyPI-only dependency (`pypi-conda-map` → `false`, e.g. qcdata): it needs both lines in `[pypi-dependencies]`, since nothing else installs it (see the README).
   - `pixi run local start` runs in the `dev` env, so it fails when the local:false state can't solve (e.g. the bound asks for an unreleased version); `./scripts/local.sh start` works then.
-  - pixi intersects the path dependency with the pyproject bound, so the local checkout's version must satisfy the bound.
+  - pixi intersects the path dependency with the pyproject bound, so the local checkout's version must satisfy the bound (equal it, for an in-house `==` pin).
     Bump the version in the dependency's repo before raising the bound.
   - Until the dependency's new code is released, `pixi run pre-commit` (which runs `local stop` and tests against the published version) fails. Use `pixi run pre-commit-local`.
   - `start` and `stop` stash and restore `.pixi/` and `pixi.lock` as `.pixi_local_{true,false}*`, seeding `true` from `false` with rsync hardlinks. This worked as designed.
