@@ -267,9 +267,10 @@ merge (or with `./scripts/conflicts.sh`, if `pixi.toml` itself has conflicts).
 To temporarily disable them, for example to make a work-in-progress commit, run
 `pixi run hooks off` (and `pixi run hooks on` to re-enable them).
 
-The hooks run the tests twice: with the newest compatible dependency versions
-(`pixi run test`), and with the lowest versions allowed by your dependencies' lower
-bounds (`pixi run test-lowest`).
+**Fast hooks.**
+To keep commits fast, the hooks run the tests only with the newest compatible dependency versions (`pixi run test`), and skip tests marked `slow` (`@pytest.mark.slow`, registered in `pyproject.toml`).
+The `test` workflow runs the full suite on every push, both with those versions and with the lowest versions allowed by your dependencies' lower bounds (`pixi run test-lowest`).
+`pixi run release` also runs `test-lowest` before it releases.
 
 **Floors for `test-lowest`.**
 The lowest solve also picks the oldest versions of transitive dependencies, and some of these are too old to work, because a package depends on them without an adequate lower bound.
@@ -343,7 +344,7 @@ Then trigger a release by running this command (once you have
 ```sh
 pixi run release <new version number>
 ```
-This updates the version numbers, turns the `[Unreleased]` section of `CHANGELOG.md`
+This first runs `pixi run test-lowest` (which the pre-commit hooks skip), then updates the version numbers, turns the `[Unreleased]` section of `CHANGELOG.md`
 into an entry for the new version, and creates a release commit tagged with the new
 version number, then pushes both the commit and the tag to GitHub.
 When the tag is pushed, it triggers the
@@ -421,7 +422,8 @@ This generates a project with
 runs its `pixi run init` and `pixi run pre-commit`, and then checks that the
 working tree is clean.
 This tests the setup and all pre-commit hooks of the generated project, including
-`test`, `test-lowest`, and `workflows`, which lints its GitHub Actions workflows.
+`test` and `workflows`, which lints its GitHub Actions workflows.
+It then runs `pixi run test-lowest`, which the hooks skip.
 The test then builds the documentation site the same way the docs workflow does, and
 the packages the same way the release workflow does (except for the deploying and
 publishing steps).
