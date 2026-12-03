@@ -327,7 +327,7 @@ in `.agents/skills/` (with `.claude/skills` linking to it, since Claude Code onl
 guide pages, and revise docstrings.
 These are copied from the Great Docs release that this template targets, and are
 updated with the template.
-It also includes a `write-tests` skill of its own, which keeps the tests Claude writes few and high-signal: it proposes a test plan for approval first, and prefers roundtrips and invariants to hard-coded values.
+It also includes a `write-tests` skill of its own, which keeps the tests Claude writes few and high-signal: it proposes a test plan for approval first, and prefers invariants and independent values to recomputed ones.
 
 Skills that your dependencies ship (SQLModel, FastAPI, ...) are not vendored.
 To use one, link it into `.agents/skills/` by hand and commit the link, e.g. for SQLModel:
