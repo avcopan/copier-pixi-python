@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Tests are named for the behavior, and files for the module under test.
   - Roundtrips are no longer the preferred kind of test, and the rules ruff already enforces
     (docstrings present, `import pytest`) are gone.
+- The starter tests follow it: `tests/test_layer1.py` and `tests/test_layer2.py` replace
+  `tests/test_<package>.py`, and the version-printing `test_stub` is gone.
 
 ## [0.1.21] - 2026-12-03
 

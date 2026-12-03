@@ -57,10 +57,15 @@ def test_template(tmp_path: Path) -> None:
     run(project, "pixi", "run", "pre-commit", gitconfig=gitconfig)
     # The hooks skip test-lowest, which CI and releases run
     run(project, "pixi", "run", "test-lowest", gitconfig=gitconfig)
-    # One test, showing what it prints (the package version) and no coverage report
+    # One test by its node ID, with no coverage report
     out = run(
         project,
-        *("pixi", "run", "test-one", "test_mypkg.py::test_stub"),
+        *(
+            "pixi",
+            "run",
+            "test-one",
+            "test_layer1.py::test_greet_says_hello_to_the_name",
+        ),
         gitconfig=gitconfig,
     )
     assert "1 passed" in out
