@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- The `write-tests` skill, after its first use:
+  - The test plan is a numbered list of node IDs, each with the bug it catches, approved in
+    plain text even when the user asked for the tests to be written.
+  - Each test is checked by breaking the behavior it claims to catch.
+  - Each piece of logic is tested once, at the layer that owns it, and only the behaviors the
+    feature is for.
+  - A new section on inputs: generic inputs for generic code, few test classes, each layer
+    tested without the one above it, a feature shown by contrast.
+  - Errors are checked by a specific exception class, never by their message.
+  - Tests are named for the behavior, and files for the module under test.
+  - Roundtrips are no longer the preferred kind of test, and the rules ruff already enforces
+    (docstrings present, `import pytest`) are gone.
+
 ## [0.1.21] - 2026-12-03
 
 ### Added
