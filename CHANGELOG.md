@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-03
+
 ### Added
 - `.claude/rules/python-style.md`: the order of items in a module (main class first, exceptions and private helpers last) and in a class body (constructors, then mutators, accessors, derived properties and algorithms, then dunder methods and private methods), with the import-time limits on that order.
 
