@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.21] - 2026-12-03
+
 ### Added
 
 - A `write-tests` agent skill (`.agents/skills/write-tests/`) that keeps Claude's tests few and high-signal: it proposes a one-line-per-test plan for approval before writing any, keeps to a small budget (each test must catch a bug no other test catches), prefers roundtrips and invariants to hard-coded values and rejects tautological ones, tests through the public interface with mocks only at system boundaries, leaves types, lint and imports to the commit hooks, and uses doctests for usage
