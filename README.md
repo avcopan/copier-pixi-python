@@ -280,6 +280,11 @@ The lowest solve also picks the oldest versions of transitive dependencies, and 
 If `test-lowest` fails for this reason, add a floor for the package to `[feature.lowest.constraints]` in `pixi.toml`, or to `[feature.lowest.pypi-options.dependency-overrides]` for a PyPI package, with a comment saying why.
 The floors that the template puts there are examples.
 
+**One test.**
+While implementing, run a single test by its node ID with `pixi run test-one test_mod.py::test_func` (or a whole file with `pixi run test-one test_mod.py`).
+It runs in `tests/`, so the node ID leaves out that prefix.
+It shows what the test prints (`pytest -s`), like a script, and skips the coverage report (`--no-cov`).
+
 #### Configure Import Contracts
 
 Import contracts are handled by Lint-Imports.

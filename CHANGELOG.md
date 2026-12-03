@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `pixi run test-one <test>` runs one pytest test by its node ID relative to `tests/` (e.g. `test_mod.py::test_func`) and shows what it prints, as `pytest <test> -s --no-cov` run in `tests/` in the `test` environment, without the coverage report. Same name as copier-pixi-rust's `test-one`
+
 ## [0.1.19] - 2026-12-01
 
 ### Changed
