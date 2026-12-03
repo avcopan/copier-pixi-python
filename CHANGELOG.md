@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.22] - 2026-12-03
+
 ### Changed
 - The `write-tests` skill, after its first use:
   - The test plan is a numbered list of node IDs, each with the bug it catches, approved in
