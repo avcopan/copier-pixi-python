@@ -57,6 +57,14 @@ def test_template(tmp_path: Path) -> None:
     run(project, "pixi", "run", "pre-commit", gitconfig=gitconfig)
     # The hooks skip test-lowest, which CI and releases run
     run(project, "pixi", "run", "test-lowest", gitconfig=gitconfig)
+    # One test, showing what it prints (the package version) and no coverage report
+    out = run(
+        project,
+        *("pixi", "run", "test-one", "test_mypkg.py::test_stub"),
+        gitconfig=gitconfig,
+    )
+    assert "1 passed" in out
+    assert "Coverage HTML" not in out
     # Build the documentation site, like the docs workflow (whose deploy step needs GitHub)
     run(project, "pixi", "run", "docs-build", gitconfig=gitconfig)
     assert (project / "great-docs" / "_site" / "index.html").exists()
