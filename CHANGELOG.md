@@ -8,7 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.1.27] - 2026-12-07
 
+### Added
+- `.claude/rules/python-style.md`: an "Imports" section. Code inside the package imports from the package with relative imports (`from .codec import Codec`, `from ..native import NativeOutput`); tests, which are outside the package, use absolute ones.
+
 ## [0.1.26] - 2026-12-04
+
+### Changed
+- The `write-tests` skill:
+  - When the output is indexed by the input (one row per input temperature, atom, or species), a test asserts that the output's index matches the input's, and is named for it (`test_decode_temperatures_match_the_input_temperatures`).
+  - A test names what it checks, not a vague noun: `test_decode_matches_mess_output`, not `test_decode_returns_the_table`.
 
 ## [0.1.25] - 2026-12-04
 
