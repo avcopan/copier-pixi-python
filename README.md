@@ -274,6 +274,7 @@ To temporarily disable them, for example to make a work-in-progress commit, run
 To keep commits fast, the hooks run the tests only with the newest compatible dependency versions (`pixi run test`), and skip tests marked `slow` (`@pytest.mark.slow`, registered in `pyproject.toml`).
 The `test` workflow runs the full suite on every push, both with those versions and with the lowest versions allowed by your dependencies' lower bounds (`pixi run test-lowest`).
 `pixi run release` also runs `test-lowest` before it releases.
+`test-lowest` runs without coverage (`--no-cov`): its Python predates 3.14, so branch coverage can't use coverage's fast `sys.monitoring` core and made one project's run 4× slower (96 s → 388 s), and the `test` environment already checks the coverage gate.
 
 **Floors for `test-lowest`.**
 The lowest solve also picks the oldest versions of transitive dependencies, and some of these are too old to work, because a package depends on them without an adequate lower bound.

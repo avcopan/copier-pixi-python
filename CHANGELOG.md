@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- `test-lowest` runs without coverage (`--no-cov`), in `pixi run test-lowest` and in the `test` workflow's `test-lowest` leg; the workflow step is renamed from "Run tests with coverage report" to "Run tests". Its Python predates 3.14, so branch coverage can't use coverage's fast `sys.monitoring` core, which made protomol's run 4× slower (388 s with coverage, 96 s without). The `test` environment still checks the coverage gate.
+
 ## [0.1.28] - 2026-12-08
 
 ### Added
