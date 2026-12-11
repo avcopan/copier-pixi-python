@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
 ### Removed
 - The `.claude/rules/` files (`python-style.md`, `dependencies.md`) and the `write-tests` skill. The coding standards and the dependency policy now live in a shared Home Repo, read during review instead of loaded into every session, and Matt Pocock's `tdd` skill takes over from `write-tests`. `pixi run copier-update` deletes them from a generated project.
 
