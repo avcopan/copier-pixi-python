@@ -182,9 +182,9 @@ in the
 These dependencies are then
 [mapped into Conda packages](https://pixi.prefix.dev/latest/build/backends/pixi-build-python/#automatic-pypi-dependency-mapping)
 by Pixi.
-Lower bounds follow [SPEC 0](https://scientific-python.org/specs/spec-0000/), with no upper bounds unless there is a specific reason, and dev tools stay at their newest versions.
-Since `uv add` writes the latest version as the lower bound, lower it afterwards and check with `pixi run test-lowest`.
-These rules are spelled out for Claude Code in [`.claude/rules/dependencies.md`](template/.claude/rules/dependencies.md).
+`requires-python` and core packages that are likely to share an environment with yours (SPEC 0's list, such as numpy and scipy, plus pydantic) get [SPEC 0](https://scientific-python.org/specs/spec-0000/) lower bounds; check them with `pixi run test-lowest`.
+Other packages keep the latest version that `uv add` writes as the lower bound.
+There are no upper bounds unless there is a specific reason, and dev tools stay at their newest versions.
 
 **In-house packages.** A dependency on one of your own packages, developed alongside this one, is instead pinned to its release with `==` (`pixi run add <package>==<version>`), in `pyproject.toml` and `pixi.toml` alike, so that each release runs against the versions it was tested with.
 `pixi run test-lowest` keeps these pins as they are, since an `==` pin allows only one version.
@@ -328,7 +328,6 @@ in `.agents/skills/` (with `.claude/skills` linking to it, since Claude Code onl
 guide pages, and revise docstrings.
 These are copied from the Great Docs release that this template targets, and are
 updated with the template.
-It also includes a `write-tests` skill of its own, which keeps the tests Claude writes few and high-signal: it proposes a test plan for approval first, and prefers invariants and independent values to recomputed ones.
 
 Skills that your dependencies ship (SQLModel, FastAPI, ...) are not vendored.
 To use one, link it into `.agents/skills/` by hand and commit the link, e.g. for SQLModel:

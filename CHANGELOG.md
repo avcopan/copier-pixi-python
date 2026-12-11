@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Removed
+- The `.claude/rules/` files (`python-style.md`, `dependencies.md`) and the `write-tests` skill. The coding standards and the dependency policy now live in a shared Home Repo, read during review instead of loaded into every session, and Matt Pocock's `tdd` skill takes over from `write-tests`. `pixi run copier-update` deletes them from a generated project.
+
+### Changed
+- Dependency bounds: SPEC 0 lower bounds apply only to `requires-python` and to core packages likely to share an environment (SPEC 0's list plus pydantic); other external packages keep the `>=latest` floor that `uv add` writes.
+
 ## [0.1.29] - 2026-12-08
 
 ### Changed
