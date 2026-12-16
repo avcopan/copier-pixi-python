@@ -270,6 +270,12 @@ merge (or with `./scripts/conflicts.sh`, if `pixi.toml` itself has conflicts).
 To temporarily disable them, for example to make a work-in-progress commit, run
 `pixi run hooks off` (and `pixi run hooks on` to re-enable them).
 
+**Quiet output.**
+The hooks print only a summary and the output of failing steps (`output` in `lefthook.yaml`).
+To see more, set `LEFTHOOK_OUTPUT` as in [these instructions](https://lefthook.dev/configuration/output.html).
+The last hook, `check-clean`, fails if any file differs from what is staged, so it is meant to pass only during a commit.
+When you run the hooks on unstaged changes, it fails even if every other hook passes.
+
 **Fast hooks.**
 To keep commits fast, the hooks run the tests only with the newest compatible dependency versions (`pixi run test`), and skip tests marked `slow` (`@pytest.mark.slow`, registered in `pyproject.toml`).
 The `test` workflow runs the full suite on every push, both with those versions and with the lowest versions allowed by your dependencies' lower bounds (`pixi run test-lowest`).
