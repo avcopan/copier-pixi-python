@@ -68,6 +68,7 @@ Test `pixi run copier-update` and releases by hand in a real project generated f
   - Command names sort numerically (`10-` runs after `2-`).
   - In a YAML-merge override, the entry needs its own `run:`.
   - Stashing unstaged changes needs at least one commit.
+  - `output: [summary, failure]` still prints a failing step's own output. Piped output then has no colour codes (they were all in the box drawing), so `colors` stays at its default. `--colors auto` doesn't override `colors:` in the config; `--colors on` does.
 - The `check-clean` hook (`git diff --exit-code`) rejects commits while other changes are unstaged.
   To commit part of the tree, run `git stash push --keep-index --include-untracked` first.
 - A project generated from a dirty template records a nonexistent `_commit`, so `copier update` fails with "Unknown revision".
