@@ -19,6 +19,9 @@ Test `pixi run copier-update` and releases by hand in a real project generated f
   Extend it by running more of the generated project's real tasks.
   Don't add render or file-list tests: they are redundant once the integration test passes, and they break on every small change.
   The test must stay readable: if testing a task needs non-trivial setup (e.g. `copier-update`, which needs a released template snapshot), verify it by hand instead.
+  Run it locally when a change can break a generated project's tasks or build: `pixi.toml.jinja`, `pyproject.toml.jinja`, `lefthook.yaml`, `template/scripts/`, `template/.github/`, `great-docs.yml.jinja`, `copier.yml`, or the generated source and tests.
+  For other changes, such as `.gitignore`, READMEs, CHANGELOG or comments, push the branch and let CI's `test` workflow run it.
+  Always run it before preparing a release.
 - `pixi run pre-commit` runs this repo's own hooks (Ruff on `tests/` only, actionlint, clean-tree check).
 - Releases: add CHANGELOG `[Unreleased]` entries, then `pixi run release X.Y.Z` (tbump tags and pushes; `release.yml` runs the test, then makes a GitHub release).
   Work on a feature branch and push it after committing; push `main` only when the user asks for that push, and never force-push.
